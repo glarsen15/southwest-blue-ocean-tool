@@ -287,8 +287,8 @@ function currentConfig() {
   };
 }
 
-function guard(fn) {
-  $('status').textContent = 'Working…';
+function guard(fn, message) {
+  $('status').textContent = message || 'Working…';
   setTimeout(() => {
     try { fn(); } catch (e) { $('status').textContent = e.message; console.error(e); }
   }, 30);
@@ -346,14 +346,20 @@ $('dlData').onclick = () => {
   download('reviews.csv', 'airline,review,date,rating,source\n' + state.reviews.map(r => [r.brand, r.text, r.date, r.rating, r.source].map(q).join(',')).join('\n'));
 };
 
+const LOADING = 'Loading the review data and calculating results. This can take a minute or more. Please keep this page open.';
+
 /* A published copy loads data/reviews.csv and data/config.json so visitors see results immediately. */
 (async function boot() {
   if (/^https:/.test(location.protocol)) $('toolUrl').value = location.href.split(/[?#]/)[0];
+  let found = false;
+  $('setup').open = false;
+  $('status').textContent = LOADING;
   try {
     const c = await fetch('data/config.json'); if (c.ok) config = await c.json();
     ['brands', 'focus', 'from', 'to', 'cap', 'k', 'exclude', 'reflection', 'toolUrl'].forEach(k => { if (config[k]) $(k).value = config[k]; });
     const d = await fetch('data/reviews.csv');
-    if (d.ok) { addTable(await d.text(), 'reviews.csv'); describeData(); $('setup').open = false; guard(run); }
+    if (d.ok) { addTable(await d.text(), 'reviews.csv'); describeData(); found = true; guard(run, LOADING); }
   } catch (e) { /* opened from disk or no bundled data: use the upload form */ }
+  if (!found) { $('setup').open = true; $('status').textContent = ''; }
 })();
 })();
