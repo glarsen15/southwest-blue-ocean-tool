@@ -1,0 +1,114 @@
+{
+ "sourceNote": "Source: Skytrax (AirlineQuality.com) passenger reviews dated 2023-01-01 to 2026-04-02, from the archive at github.com/MarkPhamm/skytrax_reviews_data. The file identifies airlines by number only; each number was matched to an airline by reading which name its reviews use.",
+ "brands": "Southwest, Delta, United, American, JetBlue",
+ "focus": "Southwest",
+ "from": "2023-01-01",
+ "cap": "0",
+ "k": "11",
+ "splitDate": "2025-05-28",
+ "splitLabel": "the end of free checked bags",
+ "edits": [
+  {
+   "from": "board",
+   "name": "Boarding",
+   "keywords": [
+    "board"
+   ],
+   "include": true
+  },
+  {
+   "from": "pay / ticket",
+   "name": "Fares, fees & refunds",
+   "keywords": [
+    "pay",
+    "ticket",
+    "class",
+    "money",
+    "refund"
+   ],
+   "include": true
+  },
+  {
+   "from": "crew / food",
+   "name": "Cabin crew & food",
+   "keywords": [
+    "crew",
+    "food",
+    "cabin",
+    "cabin crew"
+   ],
+   "include": true
+  },
+  {
+   "from": "attendant / staff",
+   "name": "Staff & attendants",
+   "keywords": [
+    "attendant",
+    "staff"
+   ],
+   "include": true
+  },
+  {
+   "from": "delay",
+   "name": "Delays",
+   "keywords": [
+    "delay"
+   ],
+   "include": true
+  },
+  {
+   "from": "change",
+   "name": "Flight changes",
+   "keywords": [
+    "change"
+   ],
+   "include": true
+  },
+  {
+   "from": "bag / baggage",
+   "name": "Bags & luggage",
+   "keywords": [
+    "bag",
+    "baggage",
+    "check"
+   ],
+   "include": true
+  },
+  {
+   "from": "seat",
+   "name": "Seats",
+   "keywords": [
+    "seat"
+   ],
+   "include": true
+  },
+  {
+   "from": "gate / agent",
+   "name": "Gate agents",
+   "keywords": [
+    "gate",
+    "agent",
+    "gate agent"
+   ],
+   "include": true
+  },
+  {
+   "from": "book",
+   "name": "Booking",
+   "keywords": [
+    "book"
+   ],
+   "include": true
+  },
+  {
+   "from": "cancel",
+   "name": "Cancellations",
+   "keywords": [
+    "cancel"
+   ],
+   "include": true
+  }
+ ],
+ "auditNote": "Claude (the AI that helped build this tool) read 50 randomly drawn mentions from this dataset and judged the label right for 31 (62%). Of the 19 misses, 18 were complaints labelled neutral and 1 was a sarcastic complaint labelled favourable. Favourable and unfavourable labels were therefore much more reliable than neutral ones, and scores are likely to be kinder than the text. This check was run before one keyword (\"arrived\") was removed from Bags & luggage.",
+ "recommendation": "Position: Southwest should compete on how its people treat travelers, especially when a trip goes wrong, rather than on matching legacy carriers feature for feature.\n\nPROTECT: cabin crew and staff. Southwest leads on Cabin crew & food (3.71; next best 2.89) and Staff & attendants (3.27; next best 2.75). This is its clearest advantage in the data.\n\nRAISE / CREATE: disruption handling. Gate agents (best score 2.45), Delays (2.55) and Cancellations (2.49) are mostly unfavourable for every airline. Pilot at a few stations a disruption promise: proactive rebooking options sent to the phone, a named update time at the gate, and gate staff with authority to issue meal and hotel vouchers. Measure rebooking time and recommend rate against comparison stations before scaling.\n\nREDUCE: spending whose only aim is to match rivals on booking features. Booking is commoditized (spread 0.38). Keep it working; do not expect it to differentiate.\n\nWATCH: the 2025-26 policy changes. Southwest's recommend rate in this sample fell from 36% before May 28, 2025 to 14% afterward, and bags, fares and seats came up much more often. The later sample is only 37 reviews, so attribute-level changes cannot be confirmed. Gather at least 200 post-change reviews before concluding that Southwest still holds the advantages above, most of which rest on reviews written while bags were free and seating was open.\n\nNOT SUPPORTED BY THIS ANALYSIS: restoring free bags or open seating. The data has no price, cost or revenue information and says little about travelers who do not post reviews."
+}

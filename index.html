@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Ocean Attribute Extractor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <p class="print-only link-line">Working tool: <a id="printLink"></a></p>
+  <h1>Blue Ocean Attribute Extractor</h1>
+  <p class="lede">Builds a Strategy Canvas from what customers write. Attributes are extracted from the review text, scored by the sentiment of the sentences that mention them, and every score opens to its evidence.</p>
+
+  <details id="setup" class="noprint" open>
+    <summary>1. Data and settings</summary>
+    <div class="grid">
+      <label>Competitors (4–6, comma separated)<input id="brands" value="Southwest, Delta, United, American, JetBlue"></label>
+      <label>Your company<input id="focus" value="Southwest"></label>
+      <label>Reviews from<input id="from" type="date"></label>
+      <label>Reviews to<input id="to" type="date"></label>
+      <label>Most recent reviews per company (0 = all)<input id="cap" type="number" min="0" value="500"></label>
+      <label>Topics to extract<input id="k" type="number" min="7" max="16" value="11"></label>
+      <label class="wide">Extra words to ignore (city names, etc.)<input id="exclude" placeholder="denver, phoenix"></label>
+    </div>
+    <h3>Add text</h3>
+    <label>CSV files with a company column and a review text column (date, rating and source columns are used if present)
+      <input id="files" type="file" accept=".csv,.tsv,.txt,.gz" multiple></label>
+    <details>
+      <summary>Or paste text (product pages, press releases, forum threads, reviews)</summary>
+      <div class="grid">
+        <label>Company<input id="pasteBrand" placeholder="Southwest"></label>
+        <label>Source<input id="pasteSource" placeholder="Reddit thread, press release…"></label>
+      </div>
+      <textarea id="pasteText" rows="6" placeholder="Separate items with a blank line"></textarea>
+      <button id="addPaste" type="button">Add pasted text</button>
+    </details>
+    <p id="loaded" class="note">No data loaded.</p>
+    <button id="run" type="button" class="primary">Extract attributes and score</button>
+    <button id="clear" type="button">Clear data</button>
+  </details>
+  <p id="status" role="status" class="noprint"></p>
+
+  <div id="results" hidden>
+    <h2>Output</h2>
+    <p id="sample"></p>
+    <div id="sampleTable"></div>
+
+    <h3>Strategy Canvas</h3>
+    <div id="chart"></div>
+    <div id="tooltip" hidden></div>
+
+    <h3>Score table</h3>
+    <p class="note">Score from 1 to 5, ± 95% interval, then number of reviews mentioning it and the share of that company's reviews. Select a score to read its evidence.</p>
+    <div id="scores" class="scroll"></div>
+    <div id="evidence" class="noprint"></div>
+    <div id="split"></div>
+
+    <h3>Openings</h3>
+    <div id="openings"></div>
+
+    <h3>Extracted attributes and the data behind each</h3>
+    <p class="note noprint">Names and keywords start as the algorithm's output. You may rename a topic, drop one that is not an attribute, trim keywords, or give two topics the same name to merge them. Edits are marked, so a reader can tell extraction from judgment.</p>
+    <div id="attributes"></div>
+    <p class="noprint"><button id="rescore" type="button" class="primary">Re-score with my edits</button>
+      <button id="reset" type="button">Undo all edits</button></p>
+
+    <h3>How every number is derived</h3>
+    <div id="method"></div>
+
+    <h3>Strategic recommendation</h3>
+    <textarea id="recommendation" rows="10" class="noprint"></textarea>
+    <div id="recPrint" class="print-only prose"></div>
+
+    <h2 class="page">Reflection</h2>
+    <p class="note noprint">250–500 words, in your own voice: What was hardest to build? What would you not trust this tool to decide (name a specific decision)? What did it show you that reading the framework could not?</p>
+    <textarea id="reflection" rows="14" class="noprint"></textarea>
+    <p id="wordCount" class="note noprint"></p>
+    <div id="refPrint" class="print-only prose"></div>
+
+    <section class="noprint export">
+      <h3>Submit</h3>
+      <label>Published link to this tool (printed at the top of page one)<input id="toolUrl" type="url" placeholder="https://yourname.github.io/blue-ocean/"></label>
+      <button id="print" type="button" class="primary">Print / save as PDF</button>
+      <button id="dlConfig" type="button">Download config.json</button>
+      <button id="dlData" type="button">Download reviews.csv</button>
+      <p class="note">Put both downloads in the <code>data</code> folder of your repository and visitors see this same result as soon as the page opens.</p>
+    </section>
+  </div>
+</main>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
