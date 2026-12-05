@@ -111,10 +111,11 @@ function marker(i, x, y, size, color) {
 
 function renderChart() {
   const rows = state.result.rows, brands = state.brands;
-  const W = 1000, H = 520, L = 100, R = 20, T = 28, B = 140;
+  const W = 1000, H = 600, L = 100, R = 20, T = 62, B = 200;
   const step = (W - L - R) / rows.length;
   const x = i => L + step * (i + 0.5), y = v => T + (5 - v) / 4 * (H - T - B);
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Strategy canvas; values are in the score table below" font-family="system-ui,sans-serif" font-size="12">`;
+  s += `<text x="${W / 2}" y="24" text-anchor="middle" font-size="18" font-weight="700" fill="#17191c">Strategy Canvas: ${esc(state.focus)} vs. Competitors</text>`;
   rows.forEach((row, i) => {
     const tag = row.gap && row.commoditized ? ['GAP + TIED', '#fdecd8'] : row.gap ? ['GAP', '#fdecd8'] : row.commoditized ? ['TIED', '#eceef1'] : null;
     if (tag) s += `<rect x="${x(i) - step / 2 + 2}" y="${T}" width="${step - 4}" height="${H - T - B}" fill="${tag[1]}"/><text x="${x(i)}" y="${T - 8}" text-anchor="middle" font-size="10" font-weight="700" fill="#565b63">${tag[0]}</text>`;
@@ -138,9 +139,16 @@ function renderChart() {
       s += `<g data-tip="${esc(`${b} · ${row.name}: ${c.score.toFixed(2)} ± ${c.ci.toFixed(2)} (${c.n} reviews)`)}">${marker(i, x(j), y(c.score), focus ? 6 : 4.5, COLORS[i])}<circle cx="${x(j)}" cy="${y(c.score)}" r="11" fill="transparent"/></g>`;
     });
   }
+  /* legend sits under the plot, with its own title below the company names */
+  const slot = 130, start = (W - slot * brands.length) / 2;
+  brands.forEach((b, i) => {
+    const cx = start + slot * i + 22;
+    s += `<line x1="${cx - 12}" x2="${cx + 12}" y1="${H - 50}" y2="${H - 50}" stroke="${COLORS[i]}" stroke-width="${b === state.focus ? 4 : 2}"/>${marker(i, cx, H - 50, 5, COLORS[i])}`;
+    s += `<text x="${cx + 18}" y="${H - 46}" font-size="13" font-weight="${b === state.focus ? 700 : 400}" fill="#17191c">${esc(b)}</text>`;
+  });
+  s += `<text x="${W / 2}" y="${H - 16}" text-anchor="middle" font-size="13" font-weight="700" fill="#17191c">Company</text>`;
   s += '</svg>';
-  const legend = brands.map((b, i) => `<span><svg width="16" height="16" viewBox="0 0 16 16">${marker(i, 8, 8, 5, COLORS[i])}</svg> ${b === state.focus ? '<b>' + esc(b) + '</b>' : esc(b)}</span>`).join('');
-  $('chart').innerHTML = `<div class="legend">${legend}</div>${s}<p class="note">GAP: even the best score is below 3. TIED: commoditized, best and worst within 0.5 points.</p>`;
+  $('chart').innerHTML = `${s}<p class="note">GAP: even the best score is below 3. TIED: commoditized, best and worst within 0.5 points.</p>`;
 }
 
 function renderScores() {
